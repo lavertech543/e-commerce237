@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mboa E-Shop</title>
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+    text-align: center;
+}
+
+/* HEADER */
+
+header{
+    background:#111;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+header h1{
+    font-size:35px;
+}
+
+header i{
+    font-size:30px;
+    color:white;
+}
+
+/* MENU */
+
+nav{
+    background:#222;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#0d6efd;
+}
+
+#prod{
+    color:#0d6efd;
+    border-bottom:3px solid #0d6efd;
+    padding-bottom:5px;
+}
+
+/* TITRE */
+
+.produit{
+    text-align:center;
+    margin:30px 0;
+    font-size:40px;
+    color:#333;
+    display: inline-block;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #0d6efd;
+}
+
+/* SECTION */
+
+.section{
+    padding:20px 5%;
+    text-align: left;
+}
+
+/* GRILLE */
+
+.produits{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+/* CARTE */
+
+.carte{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+
+.carte:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.carte img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.contenu{
+    padding:15px;
+}
+
+.desc{
+    font-size:22px;
+    font-weight:bold;
+    color:#333;
+    margin-bottom:10px;
+}
+
+.titre{
+    color:#666;
+    margin-bottom:10px;
+}
+
+/* QUANTITE DISPONIBLE */
+
+.stock{
+    background:#e8f5e9;
+    color:#2e7d32;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* PRIX */
+
+.box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.prix{
+    color:#e53935;
+    font-size:25px;
+    font-weight:bold;
+}
+
+/* CHOIX QUANTITE */
+
+.qte{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.qte button{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#0d6efd;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.qte input{
+    width:60px;
+    height:35px;
+    text-align:center;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* BOUTON */
+
+.achat{
+    width:100%;
+    border:none;
+    padding:12px;
+    background:#0d6efd;
+    color:white;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-family: Arial;
+}
+
+.achat:hover{
+    background:#084298;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mboa E-Shop</h1>
+    <i class="fas fa-shopping-cart"></i>
+</header>
+
+<nav>
+    <a href="index.html">Accueil</a>
+    <a href="produits.html" id="prod">Produits</a>
+    <a href="panier.html"><i class="fas fa-shopping-cart"></i></a>
+    <a href="contact.html"><i class="fa-solid fa-user"></i></a>
+</nav>
+
+<h1 class="produit">Produits Maquillage</h1>
+
+<section class="section">
+
+<div class="produits">
+
+    <!-- PRODUIT 1 -->
+
+    <div class="carte">
+
+        <img src="Make up.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                Trousse Make Up
+            </div>
+
+            <div class="titre">
+                Marque : Ozil
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 15
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    6000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <form action="panier.php" method="POST">
+                <button type="submit" class="achat">
+                  <i class="fas fa-cart-plus"></i>
+                 Acheter
+                </button></a>
+
+            </form>
+
+           
+
+        </div>
+
+    </div>
+
+    <!-- PRODUIT 2 -->
+
+    <div class="carte">
+
+        <img src="faux cils.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                Faux Cils
+            </div>
+
+            <div class="titre">
+                Marque : Mira Tech
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 25
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    1000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <a href="panier.html"><button class="achat">
+                <i class="fas fa-cart-plus"></i>
+                Acheter
+            </button></a>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUIT 3 -->
+
+    <div class="carte">
+
+        <img src="Miroir.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                Miroir Moderne
+            </div>
+
+            <div class="titre">
+                Marque : Fuji Tech
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 8
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    60000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <a href="panier.html"><button class="achat">
+                <i class="fas fa-cart-plus"></i>
+                Acheter
+            </button></a>
+
+        </div>
+
+    </div>
+
+     <div class="carte">
+
+        <img src="coffret maquillqge.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                Coffret Maquillage
+            </div>
+
+            <div class="titre">
+                Marque : Fuji Tech
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 20
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    60000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <a href="panier.html"><button class="achat">
+                <i class="fas fa-cart-plus"></i>
+                Acheter
+            </button>
+</a>
+        </div>
+
+    </div>
+
+     <div class="carte">
+
+        <img src="Make up.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                <label for="">Trousse Make Up</label>
+            </div>
+
+            <div class="titre">
+                Marque : Eva Cmr
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 30
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    6000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <a href="panier.html"><button class="achat">
+                <i class="fas fa-cart-plus"></i>
+                Acheter
+            </button></a>
+
+        </div>
+
+    </div>
+    
+     <div class="carte">
+
+        <img src="pinceaux.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                <label for="">Pinceaux</label>
+            </div>
+
+            <div class="titre">
+                Marque : CHENG industries
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 30
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    2000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <a href="panier.html"><button class="achat">
+                <i class="fas fa-cart-plus"></i>
+                Ajouter au panier
+            </button></a>
+
+        </div>
+
+    </div>
+    <div class="carte">
+
+        <img src="recourbbe-cils.jpg" alt="">
+
+        <div class="contenu">
+
+            <div class="desc">
+                <label for="">Recourbe-cils</label>
+            </div>
+
+            <div class="titre">
+                Marque : CHENG industries
+            </div>
+
+            <div class="stock">
+                Quantité disponible : 20
+            </div>
+
+            <div class="box">
+                <div class="prix">
+                    40000 FCFA
+                </div>
+            </div>
+
+            <div class="qte">
+                <button onclick="moins(this)">-</button>
+
+                <input type="number" value="1" min="1">
+
+                <button onclick="plus(this)">+</button>
+            </div>
+
+            <a href="panier.html"><button class="achat">
+                <i class="fas fa-cart-plus"></i>
+                Acheter
+            </button></a>
+
+        </div>
+
+    </div>
+    
+
+</div>
+</section>
+
+<h1 class="produit">Soins de cheveux</h1>
+
+<section class="section">
+
+    <div class="produits">
+
+        <div class="carte">
+
+            <img src="huile coco pour cheveux.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Huile Capillaire
+                </div>
+
+                <div class="titre">
+                    Marque : Nature Hair
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 20
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        5000 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="avocat hair.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Huile d'avocat pour cheveux
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        2500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+        <div class="carte">
+
+            <img src="huile rincin hair.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Huile rincin
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        3500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href=""><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="apres champoings.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Apres Shampoing
+                </div>
+
+                <div class="titre">
+                    Marque : Hair women
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        5500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href=""><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="bonnet chauffant.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Bonnet chauffant
+                </div>
+
+                <div class="titre">
+                    Marque : hair 237
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 35
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        35000 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href=""><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+        <div class="carte">
+
+            <img src="Diffuseur de cheveux.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Diffuseur de cheveux
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        20000FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href=""><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+        <div class="carte">
+
+            <img src="shampoings.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Shampoing
+                </div>
+
+                <div class="titre">
+                    Marque : Women Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 25
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        5500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+               <a href="panier.html"> <button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+         <div class="carte">
+
+            <img src="champoings.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Shampoing
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        3500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+       
+
+    </div>
+
+</section>
+
+<h1 class="produit">Parfums et Huiles pour la peau</h1>
+
+<section class="section">
+    <div class="produits">
+         <div class="carte">
+
+            <img src="lait2.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Lait de toilette Flux Care
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        4500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="lait1.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Lait de toilette Mixa
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        4500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="lait3.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Lait de toilette Weleda
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 25
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        5000 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="parff.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Parfum Helvetica
+                </div>
+
+                <div class="titre">
+                    Marque : Helvertica france
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 10
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        10000 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+         <div class="carte">
+
+            <img src="parfums.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Parfum pour Homme
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 25
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        15000 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+               <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="IMG-20260528-WA0014.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Parfum Kalii
+                </div>
+
+                <div class="titre">
+                    Marque : Khali linux Air
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        7500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+         <div class="carte">
+
+            <img src="IMG-20260528-WA0031.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Deodorant pour tous
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        4500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+         <div class="carte">
+
+            <img src="parf1.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Parfum pour femme
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        4500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="IMG-20260528-WA0031.jpg" alt="">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Deodorant pour tous
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 15
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        4500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+         <div class="carte">
+
+            <img src="IMG-20260528-WA0030.jpg">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Anti transpirant
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 25
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        3500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+               <a href="panier.html"> <button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <img src="IMG-20260528-WA0028.jpg">
+
+            <div class="contenu">
+
+                <div class="desc">
+                    Huile anti tache
+                </div>
+
+                <div class="titre">
+                    Marque : Hair Plus
+                </div>
+
+                <div class="stock">
+                    Quantité disponible : 25
+                </div>
+
+                <div class="box">
+                    <div class="prix">
+                        6500 FCFA
+                    </div>
+                </div>
+
+                <div class="qte">
+                    <button onclick="moins(this)">-</button>
+                    <input type="number" value="1" min="1">
+                    <button onclick="plus(this)">+</button>
+                </div>
+
+                <a href="panier.html"><button class="achat">
+                    <i class="fas fa-cart-plus"></i>
+                    Acheter
+                </button></a>
+
+            </div>
+
+        </div>
+
+
+
+        
+
+
+        
+    </div>
+</section>
+
+
+
+
+<script>
+
+function plus(btn){
+
+    let input =
+    btn.parentElement.querySelector("input");
+
+    input.value =
+    parseInt(input.value)+1;
+}
+
+function moins(btn){
+
+    let input =
+    btn.parentElement.querySelector("input");
+
+    if(parseInt(input.value)>1){
+
+        input.value =
+        parseInt(input.value)-1;
+    }
+}
+
+</script>
+
+</body>
+</html>

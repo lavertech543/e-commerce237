@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passer à l'achat</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .form{
+            width:400px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size: 15px;
+        }
+
+        label{
+            background:#f2f2f2;
+            padding:10px;
+            border-radius:5px;
+            margin-bottom:15px;
+            font-weight:bold;
+            text-align:center;
+        }
+
+        .paiement-info{
+            background:#fff3cd;
+            padding:10px;
+            border-radius:5px;
+            margin-bottom:15px;
+            display:none;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#28a745;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#218838;
+        }
+        button a{
+         text-decoration: none;
+         color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form">
+
+    <h2>Passer à l'achat</h2>
+
+
+    <form>
+
+        <input type="text" placeholder="Votre nom" required>
+
+        <input type="tel" placeholder="Votre numéro de téléphone" required>
+
+        <textarea placeholder="Adresse de livraison" rows="4" required></textarea>
+        <label for="">Choisir un moyen de paiemennt</label>
+        <select id="modePaiement" onchange="afficherInfosPaiement()">
+            <option value="orange">Orange Money</option>
+            <option value="mtn">MTN Mobile Money</option>
+            <option value="livraison">Paiement à la livraison</option>
+        </select>
+
+        <div id="paiementInfo" class="paiement-info"></div>
+
+        <button ><a href="confirmation.html">
+            Confirmer la commande
+         </a></button>
+
+    </form>
+
+</div>
+
+<script>
+
+
+    function afficherInfosPaiement(){
+
+        let mode = document.getElementById("modePaiement").value;
+        let info = document.getElementById("paiementInfo");
+
+        if(mode === "orange"){
+            info.style.display = "block";
+            info.innerHTML = `
+               <strong>Orange Money</strong><br>
+               <input type="tel" placeholder="Votre numéro de téléphone" required><br>
+                <input type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,")" placeholder="Votre code PIN" required minlength="5" maxlength="5"><br> 
+            `;
+        }
+
+        else if(mode === "mtn"){
+            info.style.display = "block";
+            info.innerHTML = `
+                <strong>MTN Mobile Money</strong><br>
+                <input type="tel" placeholder="Votre numéro de téléphone" required><br>
+                <input type="text" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,")" placeholder="Votre code PIN" required minlength="5" maxlength="5"><br>
+               
+            `;
+        }
+
+        else if(mode === "livraison"){
+            info.style.display = "block";
+            info.innerHTML = `
+                Vous paierez lors de la livraison.
+            `;
+        }
+
+        else{
+            info.style.display = "none";
+        }
+    }
+
+</script>
+
+</body>
+</html>

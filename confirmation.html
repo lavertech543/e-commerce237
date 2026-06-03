@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande reçue</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .confirmation{
+            background:#fff;
+            width:500px;
+            padding:40px;
+            text-align:center;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.15);
+        }
+
+        .icon{
+            font-size:80px;
+            color:green;
+            margin-bottom:20px;
+        }
+
+        .lets-icons--check-fill {
+          display: inline-block;
+          width: 1em;
+         height: 1em;
+         --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' fill-rule='evenodd' d='M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z' clip-rule='evenodd'/%3E%3C/svg%3E");
+         background-color: currentColor;
+          -webkit-mask-image: var(--svg);
+          mask-image: var(--svg);
+         -webkit-mask-repeat: no-repeat;
+         mask-repeat: no-repeat;
+         -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+        }
+
+
+        h1{
+            color:#28a745;
+            margin-bottom:15px;
+        }
+
+        p{
+            color:#555;
+            line-height:1.6;
+            margin-bottom:10px;
+        }
+
+        .numero{
+            background:#f8f9fa;
+            padding:10px;
+            margin:20px 0;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 25px;
+            background:#28a745;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confirmation">
+
+        <div class="icon"><span class="lets-icons--check-fill"></span></div>
+
+        <h1>Commande reçue !</h1>
+
+        <p>
+            Merci pour votre achat.
+        </p>
+
+        <p>
+            Votre commande a bien été enregistrée et sera traitée dans les plus brefs délais.
+        </p>
+
+        <div class="numero">
+            Numéro de commande :
+            <span id="numeroCommande"></span>
+        </div>
+
+        <p>
+            Nous vous contacterons bientôt pour confirmer la livraison.
+        </p>
+
+        <a href="index.html" class="btn">
+            Retour à l'accueil
+        </a>
+
+    </div>
+
+    <script>
+        const numero =
+            "CMD-" +
+            Math.floor(Math.random() * 1000000);
+
+        document.getElementById("numeroCommande")
+            .textContent = numero;
+    </script>
+
+</body>
+</html>
